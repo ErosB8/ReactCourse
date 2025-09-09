@@ -1,15 +1,20 @@
 import { useState } from "react";
 
-function ListGroup() {
-  let items = ["Buenos Aires", "Córdoba", "Mendoza", "San Luis", "Ushuaia"];
+// {items: [], heading: string}
+interface ListGroupProps {
+  items: string[];
+  heading: string;
+}
+
+function ListGroup(props: ListGroupProps) {
   const [selectedIndex, setSelectedIndex] = useState(-1);
 
   return (
     <>
-      <h1>List</h1>
-      {items.length === 0 && <p>No Items found</p>}
+      <h1>{props.heading}</h1>
+      {props.items.length === 0 && <p>No Items found</p>}
       <ul className="list-group">
-        {items.map((item, index) => (
+        {props.items.map((item, index) => (
           <li
             className={
               selectedIndex === index
